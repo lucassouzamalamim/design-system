@@ -1,0 +1,86 @@
+{/* Introduction.mdx */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Forge UI / Introduction" />
+
+<div style={{ maxWidth: 720, fontFamily: "'General Sans', system-ui, sans-serif" }}>
+
+# Forge UI
+
+**A precision-crafted design system for React.** Built with accessibility and developer experience as first-class citizens — not afterthoughts.
+
+---
+
+## Philosophy
+
+Most component libraries optimize for coverage. Forge UI optimizes for **correctness**.
+
+Every component ships with:
+- Full keyboard navigation out of the box (Radix UI primitives)
+- Visible focus rings that don't compromise aesthetics
+- Correct ARIA roles, labels, and live regions
+- Dark mode that actually works (CSS variables, not class duplication)
+- TypeScript types that document intent, not just shape
+
+---
+
+## Stack
+
+| Layer | Tool |
+|---|---|
+| Framework | React 19 + TypeScript 6 |
+| Build | Vite 8 |
+| Styling | Tailwind CSS v4 + CSS Variables |
+| Primitives | Radix UI |
+| Icons | Lucide React |
+| Docs | Storybook 10 |
+
+---
+
+## Design Tokens
+
+The entire system runs off CSS variables so that the full palette, spacing, radii, and typography swap cleanly between light and dark modes.
+
+```css
+:root {
+  --bg:      #F6F7F9;
+  --surface: #FFFFFF;
+  --ink:     #16181D;
+  --muted:   #5C636E;
+  --primary: #2743D6;   /* cobalt — the brand colour */
+  --accent:  #FF5C39;   /* coral — used sparingly */
+}
+```
+
+The `.dark` class on `<html>` (or any ancestor) flips every variable automatically.
+
+---
+
+## Typography
+
+| Role | Font | Usage |
+|---|---|---|
+| Display / Headings | Cabinet Grotesk | H1–H3, logotype |
+| Interface / Body | General Sans | Labels, body, UI text |
+| Mono / Code / Data | IBM Plex Mono | Code blocks, metrics, tokens |
+
+Type scale uses a **1.25 ratio**. Headings carry a slight negative letter-spacing for a polished, editorial feel.
+
+---
+
+## Using the dark mode toggle
+
+Click the **sun/moon icon** in the Storybook toolbar to switch between Light and Dark themes. Every component adapts automatically.
+
+---
+
+## Getting started
+
+```bash
+npm install
+npm run storybook     # dev server on :6006
+npm run build-storybook   # static output → storybook-static/
+npm run typecheck     # tsc --noEmit
+```
+
+</div>
